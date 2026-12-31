@@ -9,13 +9,15 @@
 ![X25519](https://img.shields.io/badge/DH-X25519-00695C)
 ![Tamarin](https://img.shields.io/badge/Tamarin-12%20lemmas%20verified-2E7D32)
 ![CryptoVerif](https://img.shields.io/badge/CryptoVerif-query%20proved-2E7D32)
+[![Licence](https://img.shields.io/badge/Licence-PolyForm%20Noncommercial%201.0.0-B71C1C)](LICENSE.md)
 
 [Overview](#overview) •
 [Files](#repository-layout) •
 [Install](#installation) •
 [Run](#step-by-step-guide) •
 [Results](#expected-results) •
-[Troubleshooting](#troubleshooting)
+[Troubleshooting](#troubleshooting) •
+[Licence](#licence)
 
 </div>
 
@@ -53,6 +55,8 @@ sequenceDiagram
 ```text
 .
 ├── README.md
+├── LICENSE.md
+├── NOTICE
 ├── requirements.txt
 ├── reference/
 │   ├── pact.py
@@ -352,6 +356,12 @@ A name ending in `pqbroken` means that the lemma holds even when ML-KEM is broke
 ## Citation
 
 If you use this work, please cite the article by its title, *A Hybrid Post-Quantum Authentication and Key Establishment Protocol for Secure Communication in NTN-Enabled Internet of Drones*. The full reference will be added here after publication.
+
+## Licence
+
+Copyright 2026 Shafiq Ahmed. This repository is available under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). You may use, change and share it for noncommercial purposes, which include research, teaching and personal study. Anyone who shares a copy must pass on the licence terms and the line in [NOTICE](NOTICE). Commercial use needs separate permission from the copyright holder.
+
+The tools listed below keep their own licences.
 
 ## Acknowledgements
 
