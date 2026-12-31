@@ -1,0 +1,358 @@
+{
+ "board": "Raspberry Pi 4 Model B Rev 1.4",
+ "python": "3.12.16",
+ "liboqs": "0.17.0",
+ "cryptography": "51.0.1",
+ "core": 3,
+ "governor": "ondemand",
+ "unit": "ms",
+ "results": {
+  "handshake_total": {
+   "n": 1500,
+   "min": 3.8731,
+   "p10": 3.8989,
+   "median": 3.919,
+   "p90": 3.9663
+  },
+  "handshake_drone": {
+   "n": 1500,
+   "min": 1.8945,
+   "p10": 1.9081,
+   "median": 1.9266,
+   "p90": 1.96
+  },
+  "handshake_control": {
+   "n": 1500,
+   "min": 1.9631,
+   "p10": 1.9751,
+   "median": 1.9941,
+   "p90": 2.0253
+  },
+  "boot_key_regeneration": {
+   "n": 1500,
+   "min": 0.2832,
+   "p10": 0.2844,
+   "median": 0.2858,
+   "p90": 0.2949
+  },
+  "mlkem768_keygen": {
+   "n": 1500,
+   "min": 0.0771,
+   "p10": 0.0774,
+   "median": 0.0777,
+   "p90": 0.0813
+  },
+  "mlkem768_encaps": {
+   "n": 1500,
+   "min": 0.0865,
+   "p10": 0.0868,
+   "median": 0.0871,
+   "p90": 0.0875
+  },
+  "mlkem768_decaps": {
+   "n": 1500,
+   "min": 0.0915,
+   "p10": 0.092,
+   "median": 0.0923,
+   "p90": 0.0927
+  },
+  "x25519_keygen": {
+   "n": 1500,
+   "min": 0.1007,
+   "p10": 0.1009,
+   "median": 0.1011,
+   "p90": 0.1014
+  },
+  "x25519_exchange": {
+   "n": 1500,
+   "min": 0.2606,
+   "p10": 0.2608,
+   "median": 0.261,
+   "p90": 0.2623
+  }
+ },
+ "round_medians": {
+  "handshake_total": [
+   3.9146,
+   3.9181,
+   3.9113,
+   3.9247,
+   3.9268
+  ],
+  "handshake_drone": [
+   1.9241,
+   1.9265,
+   1.9223,
+   1.9278,
+   1.9314
+  ],
+  "handshake_control": [
+   1.9899,
+   1.9935,
+   1.9918,
+   1.9971,
+   1.9965
+  ],
+  "boot_key_regeneration": [
+   0.2855,
+   0.2856,
+   0.2857,
+   0.2865,
+   0.2855
+  ],
+  "mlkem768_keygen": [
+   0.078,
+   0.0777,
+   0.0776,
+   0.0777,
+   0.0777
+  ],
+  "mlkem768_encaps": [
+   0.0871,
+   0.087,
+   0.0871,
+   0.087,
+   0.0871
+  ],
+  "mlkem768_decaps": [
+   0.0921,
+   0.0922,
+   0.0923,
+   0.0925,
+   0.0924
+  ],
+  "x25519_keygen": [
+   0.101,
+   0.1011,
+   0.1011,
+   0.1011,
+   0.1011
+  ],
+  "x25519_exchange": [
+   0.2609,
+   0.261,
+   0.261,
+   0.261,
+   0.2611
+  ]
+ },
+ "peak_rss_mb": 33.7,
+ "environment": [
+  {
+   "after": "start",
+   "mhz": 1800,
+   "temp_c": 41.868,
+   "load": 0.47
+  },
+  {
+   "after": "handshake",
+   "mhz": 1800,
+   "temp_c": 41.381,
+   "load": 0.47
+  },
+  {
+   "after": "boot_key_regeneration",
+   "mhz": 1800,
+   "temp_c": 41.381,
+   "load": 0.47
+  },
+  {
+   "after": "mlkem768_keygen",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.47
+  },
+  {
+   "after": "mlkem768_encaps",
+   "mhz": 1800,
+   "temp_c": 42.355,
+   "load": 0.47
+  },
+  {
+   "after": "mlkem768_decaps",
+   "mhz": 1800,
+   "temp_c": 41.868,
+   "load": 0.47
+  },
+  {
+   "after": "x25519_keygen",
+   "mhz": 1800,
+   "temp_c": 41.868,
+   "load": 0.47
+  },
+  {
+   "after": "x25519_exchange",
+   "mhz": 1800,
+   "temp_c": 41.381,
+   "load": 0.47
+  },
+  {
+   "after": "handshake",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.51
+  },
+  {
+   "after": "boot_key_regeneration",
+   "mhz": 1800,
+   "temp_c": 43.329,
+   "load": 0.51
+  },
+  {
+   "after": "mlkem768_keygen",
+   "mhz": 1800,
+   "temp_c": 42.355,
+   "load": 0.51
+  },
+  {
+   "after": "mlkem768_encaps",
+   "mhz": 1800,
+   "temp_c": 41.868,
+   "load": 0.51
+  },
+  {
+   "after": "mlkem768_decaps",
+   "mhz": 1800,
+   "temp_c": 42.355,
+   "load": 0.51
+  },
+  {
+   "after": "x25519_keygen",
+   "mhz": 1800,
+   "temp_c": 41.381,
+   "load": 0.51
+  },
+  {
+   "after": "x25519_exchange",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.51
+  },
+  {
+   "after": "handshake",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.51
+  },
+  {
+   "after": "boot_key_regeneration",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.51
+  },
+  {
+   "after": "mlkem768_keygen",
+   "mhz": 1800,
+   "temp_c": 42.355,
+   "load": 0.51
+  },
+  {
+   "after": "mlkem768_encaps",
+   "mhz": 1800,
+   "temp_c": 43.329,
+   "load": 0.51
+  },
+  {
+   "after": "mlkem768_decaps",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.51
+  },
+  {
+   "after": "x25519_keygen",
+   "mhz": 1800,
+   "temp_c": 42.355,
+   "load": 0.51
+  },
+  {
+   "after": "x25519_exchange",
+   "mhz": 1800,
+   "temp_c": 43.816,
+   "load": 0.51
+  },
+  {
+   "after": "handshake",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.51
+  },
+  {
+   "after": "boot_key_regeneration",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.51
+  },
+  {
+   "after": "mlkem768_keygen",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.51
+  },
+  {
+   "after": "mlkem768_encaps",
+   "mhz": 1800,
+   "temp_c": 42.355,
+   "load": 0.51
+  },
+  {
+   "after": "mlkem768_decaps",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.51
+  },
+  {
+   "after": "x25519_keygen",
+   "mhz": 1800,
+   "temp_c": 43.329,
+   "load": 0.51
+  },
+  {
+   "after": "x25519_exchange",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.51
+  },
+  {
+   "after": "handshake",
+   "mhz": 1800,
+   "temp_c": 43.816,
+   "load": 0.55
+  },
+  {
+   "after": "boot_key_regeneration",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.55
+  },
+  {
+   "after": "mlkem768_keygen",
+   "mhz": 1800,
+   "temp_c": 43.329,
+   "load": 0.55
+  },
+  {
+   "after": "mlkem768_encaps",
+   "mhz": 1800,
+   "temp_c": 42.842,
+   "load": 0.55
+  },
+  {
+   "after": "mlkem768_decaps",
+   "mhz": 1800,
+   "temp_c": 43.329,
+   "load": 0.55
+  },
+  {
+   "after": "x25519_keygen",
+   "mhz": 1800,
+   "temp_c": 42.355,
+   "load": 0.55
+  },
+  {
+   "after": "x25519_exchange",
+   "mhz": 1800,
+   "temp_c": 43.816,
+   "load": 0.55
+  }
+ ]
+}

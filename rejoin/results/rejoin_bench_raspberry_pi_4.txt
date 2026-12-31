@@ -1,0 +1,45 @@
+selftest True
+{
+ "accept_us_median": 94.07399920746684,
+ "accept_us_p90": 136.11098984256387,
+ "replay_reject_us_median": 2.129992935806513,
+ "pprf_state_bytes_max": 512,
+ "pprf_state_bytes_after_256": 256,
+ "flight_bytes": 95
+}
+selftest True
+{
+ "accept_us_median": 94.40799476578832,
+ "accept_us_p90": 134.50003461912274,
+ "replay_reject_us_median": 2.20397487282753,
+ "pprf_state_bytes_max": 512,
+ "pprf_state_bytes_after_256": 256,
+ "flight_bytes": 95
+}
+selftest True
+{
+ "accept_us_median": 95.85201041772962,
+ "accept_us_p90": 136.35196955874562,
+ "replay_reject_us_median": 2.2400054149329662,
+ "pprf_state_bytes_max": 512,
+ "pprf_state_bytes_after_256": 256,
+ "flight_bytes": 95
+}
+selftest True
+{
+ "accept_us_median": 94.09303311258554,
+ "accept_us_p90": 135.1300161331892,
+ "replay_reject_us_median": 2.1849991753697395,
+ "pprf_state_bytes_max": 512,
+ "pprf_state_bytes_after_256": 256,
+ "flight_bytes": 95
+}
+selftest True
+{
+ "accept_us_median": 95.07400682196021,
+ "accept_us_p90": 137.14900705963373,
+ "replay_reject_us_median": 2.2040330804884434,
+ "pprf_state_bytes_max": 512,
+ "pprf_state_bytes_after_256": 256,
+ "flight_bytes": 95
+}

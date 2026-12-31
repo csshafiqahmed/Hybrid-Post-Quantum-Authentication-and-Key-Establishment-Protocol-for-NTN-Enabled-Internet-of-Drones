@@ -62,10 +62,11 @@ sequenceDiagram
 │   ├── pact.py
 │   ├── test_pact.py
 │   ├── bench_handshake.py
-│   └── results/handshake_timing.json
+│   ├── bench_board.py
+│   └── results/
 ├── rejoin/
 │   ├── rejoin.py
-│   └── results/rejoin_bench.txt
+│   └── results/
 ├── puf/
 │   ├── acquire.py
 │   ├── analyze.py
@@ -95,6 +96,7 @@ sequenceDiagram
 | `reference/pact.py` | Enrolment and the three-message handshake |
 | `reference/test_pact.py` | Self-check of keys, counter rule and message sizes |
 | `reference/bench_handshake.py` | Times 300 handshakes, both parties included |
+| `reference/bench_board.py` | Times the drone and mission control separately on a Linux board |
 | `rejoin/rejoin.py` | Tickets, puncturable pseudorandom function, self-test and timing |
 | `puf/acquire.py` | Reads PUF responses from a board over a serial port |
 | `puf/analyze.py` | Computes error rates and sizes the fuzzy extractor |
@@ -179,6 +181,14 @@ This runs `reference/bench_handshake.py` and writes `out/handshake_timing.json`.
 ```bash
 python reference/bench_handshake.py out/handshake_timing.json
 ```
+
+On a Raspberry Pi 4 or another Linux board with four cores, `reference/bench_board.py` times each party and each operation. It pins itself to core 3 and logs clock speed, temperature and load.
+
+```bash
+python reference/bench_board.py out/handshake_board.json
+```
+
+On Debian 11 the system OpenSSL is older than liboqs expects, so add `-DOQS_USE_OPENSSL=OFF` to the first `cmake` command. The published run used that option and Python 3.12.
 
 ### Step 3. Test and time the rejoin
 
@@ -275,6 +285,17 @@ The last line should read `All queries proved.` The game sequence is written to 
 | Handshake computation, both parties | 1.57 ms at the 10th percentile | `reference/results/handshake_timing.json` |
 | Rejoin flight accepted | 54 µs median | `rejoin/results/rejoin_bench.txt` |
 | Replay refused | 6.3 µs median | `rejoin/results/rejoin_bench.txt` |
+
+The next table gives medians on a Raspberry Pi 4 Model B at 1.8 GHz, from `reference/results/handshake_raspberry_pi_4.json` and `rejoin/results/rejoin_bench_raspberry_pi_4.txt`.
+
+| Quantity | Raspberry Pi 4 |
+|---|---|
+| Drone side of the handshake | 1.93 ms |
+| Mission control side | 1.99 ms |
+| Full handshake | 3.92 ms |
+| Key regeneration at boot | 0.29 ms |
+| Rejoin flight accepted | 94 µs |
+| Replay refused | 2.2 µs |
 
 Times depend on the processor. Sizes do not.
 
