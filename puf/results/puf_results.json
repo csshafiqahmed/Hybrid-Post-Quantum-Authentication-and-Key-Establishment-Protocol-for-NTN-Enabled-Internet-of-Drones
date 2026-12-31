@@ -1,0 +1,95 @@
+{
+  "behaviour": {
+    "responses_returned": 140,
+    "responses_valid": 137,
+    "raw_width_bits": 96,
+    "bits_never_flipped": 89,
+    "uniformity": 0.5208,
+    "error_rate_raw": 0.024046,
+    "error_rate_raw_upper_95": 0.026683,
+    "error_rate_masked": 0.0,
+    "error_rate_masked_upper_95": 0.000315,
+    "usable_width_after_masking": 89,
+    "masked_positions": [
+      20,
+      23,
+      50,
+      54,
+      57,
+      84,
+      88
+    ]
+  },
+  "sizing": [
+    {
+      "error_rate": "masked bound",
+      "rho": 0.75,
+      "design": {
+        "code": "BCH(255,223,4) x3",
+        "raw_bits": 765,
+        "helper_bits": 96,
+        "failure": 7.470993268476889e-08
+      }
+    },
+    {
+      "error_rate": "masked bound",
+      "rho": 0.9,
+      "design": {
+        "code": "BCH(255,223,4) x2",
+        "raw_bits": 510,
+        "helper_bits": 64,
+        "failure": 4.980662238196487e-08
+      }
+    },
+    {
+      "error_rate": "raw bound",
+      "rho": 0.75,
+      "design": {
+        "code": "BCH(255,91,25) x15",
+        "raw_bits": 3825,
+        "helper_bits": 2460,
+        "failure": 1.1841631686326792e-07
+      }
+    },
+    {
+      "error_rate": "raw bound",
+      "rho": 0.9,
+      "design": {
+        "code": "BCH(255,99,23) x6",
+        "raw_bits": 1530,
+        "helper_bits": 936,
+        "failure": 7.916125228657478e-07
+      }
+    },
+    {
+      "error_rate": "5%",
+      "rho": 0.75,
+      "design": null
+    },
+    {
+      "error_rate": "5%",
+      "rho": 0.9,
+      "design": {
+        "code": "R3+BCH(255,163,12) x5",
+        "raw_bits": 3825,
+        "helper_bits": 3010,
+        "failure": 3.406306028352901e-07
+      }
+    },
+    {
+      "error_rate": "10%",
+      "rho": 0.75,
+      "design": null
+    },
+    {
+      "error_rate": "10%",
+      "rho": 0.9,
+      "design": {
+        "code": "R5+BCH(255,155,13) x14",
+        "raw_bits": 17850,
+        "helper_bits": 15680,
+        "failure": 9.08802897825467e-07
+      }
+    }
+  ]
+}

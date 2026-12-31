@@ -1,0 +1,5 @@
+{"parallel": 4, "cells": [
+  {"prof": "leo45", "loss": 0, "scheme": "pact", "runs": 4, "split": 1},
+  {"prof": "leo45", "loss": 0, "scheme": "pact_rejoin", "runs": 4, "split": 1},
+  {"prof": "geo541", "loss": 0, "scheme": "pact", "runs": 4, "split": 1}
+]}

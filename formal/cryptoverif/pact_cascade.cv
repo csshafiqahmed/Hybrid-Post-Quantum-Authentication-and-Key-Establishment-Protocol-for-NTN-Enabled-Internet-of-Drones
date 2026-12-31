@@ -1,0 +1,72 @@
+
+param N.
+
+type kem_seed [large,fixed].
+type kempkey [bounded].
+type kemskey [bounded].
+type sec [large,fixed].
+type ciphertext [bounded].
+type encaps_return [bounded].
+type nonce [large,fixed].
+
+proba Pkemcca.
+proba Pkemkeycoll.
+proba Pkemctxtcoll.
+expand IND_CCA2_KEM(kem_seed, kempkey, kemskey, sec, ciphertext,
+                    encaps_return, kempkgen, kemskgen, encaps, kempair,
+                    decap, injbotkem, Pkemcca, Pkemkeycoll, Pkemctxtcoll).
+
+proba Pprf_ikm.
+expand PRF_large_1(sec, sec, sec, extract_i, Pprf_ikm).
+
+proba Pprf_salt.
+expand PRF_large_2(sec, sec, nonce, sec, extract_s, Pprf_salt).
+
+proba Pprf_exp.
+expand PRF_large_1(sec, nonce, sec, expand_sk, Pprf_exp).
+
+const salt0: sec.
+
+query secret sk_exported.
+
+channel c_pk, cd_start, cd_out1, cd_in2, cd_done, cm_in1, cm_out2.
+
+let droneP(pkM: kempkey, skD: kemskey) =
+  in(cd_start, ());
+  new eseed: kem_seed;
+  let epkD: kempkey = kempkgen(eseed) in
+  let eskD: kemskey = kemskgen(eseed) in
+  let kempair(ss1: sec, ct1: ciphertext) = encaps(pkM) in
+  out(cd_out1, (epkD, ct1));
+
+  in(cd_in2, (ct2: ciphertext, ct3: ciphertext, tr: nonce));
+  let injbotkem(ss2: sec) = decap(ct2, eskD) in
+  let injbotkem(ss3: sec) = decap(ct3, skD) in
+  let es: sec = extract_i(ss1, salt0) in
+  let es2: sec = extract_s(es, ss2, tr) in
+  let ms: sec = extract_s(es2, ss3, tr) in
+  let sk_exported: sec = expand_sk(ms, tr) in
+  out(cd_done, ()).
+
+let mcontrolP(skM: kemskey, pkD: kempkey) =
+  in(cm_in1, (epkD: kempkey, ct1: ciphertext));
+  let injbotkem(ss1: sec) = decap(ct1, skM) in
+  let kempair(ss2: sec, ct2: ciphertext) = encaps(epkD) in
+  let kempair(ss3: sec, ct3: ciphertext) = encaps(pkD) in
+  new tr: nonce;
+  let es_m: sec = extract_i(ss1, salt0) in
+  let es2_m: sec = extract_s(es_m, ss2, tr) in
+  let ms_m: sec = extract_s(es2_m, ss3, tr) in
+  let sk_m: sec = expand_sk(ms_m, tr) in
+  out(cm_out2, (ct2, ct3, tr)).
+
+process
+  in(c_pk, ());
+  new seedM: kem_seed;
+  let pkM: kempkey = kempkgen(seedM) in
+  let skM: kemskey = kemskgen(seedM) in
+  new seedD: kem_seed;
+  let pkD: kempkey = kempkgen(seedD) in
+  let skD: kemskey = kemskgen(seedD) in
+  out(c_pk, (pkM, pkD));
+  ( (! N droneP(pkM, skD)) | (! N mcontrolP(skM, pkD)) )

@@ -1,0 +1,9 @@
+selftest True
+{
+ "accept_us_median": 54.49799937196076,
+ "accept_us_p90": 102.51499952573795,
+ "replay_reject_us_median": 6.332000339170918,
+ "pprf_state_bytes_max": 512,
+ "pprf_state_bytes_after_256": 256,
+ "flight_bytes": 95
+}

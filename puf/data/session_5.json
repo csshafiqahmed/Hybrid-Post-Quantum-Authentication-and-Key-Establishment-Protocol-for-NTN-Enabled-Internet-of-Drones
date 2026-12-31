@@ -1,0 +1,41 @@
+{
+  "port": "COM4",
+  "baud": 9600,
+  "cmd": "EB",
+  "reads": 30,
+  "samples": [
+    "00000000000000000000000000",
+    "00e3869f15e9bce7c0f87aa8da",
+    "e3e3869e15e9bce7c0f87aa85a",
+    "e3e3869e15e9bce580f87aa8da",
+    "e3e3869e15e9bce7c0f87aa8da",
+    "e3e3869e15e9bce7c0f87aa8da",
+    "e3e3869e15e9bce5c0f87aa8da",
+    "e3e3869715e9bce7c0f87aa8da",
+    "e3e3869f15e9bce7c0f87aa8da",
+    "e3e3869e15e9bce7c0f87aa8da",
+    "e3e3869f15e9bce7c0f87aa8da",
+    "e3e3869e15e9bce7c0f87aa8da",
+    "e3e3869f15e9bce7c0f87aa8da",
+    "e3e3869e15e9bce7c0f87aa8da",
+    "e3e3869615e9bce7c0f87aa8da",
+    "e3e3869f15e9bce7c0f87aa8da",
+    "e3e3869615e9bce7c0f87aa8da",
+    "e3e3869e15e9bce7c0f87aa8da",
+    "e3e3869e15e9bce7c0f87aa8da",
+    "e3e3869615e9bce7c0f87aa8da",
+    "e3e3869f15e9bce7c0f87aa8da",
+    "e3e3869e15e9bce5c0f87aa8da",
+    "e3e3869e15e9bce7c0f87aa8da",
+    "e3e3869715e9bce7c0f87aa8da",
+    "e3e3869e15e9bce7c0f87aa8da"
+  ],
+  "distinct": 9,
+  "most_common": "e3e3869e15e9bce7c0f87aa8da",
+  "within_session_ber": 0.03076923076923077,
+  "unstable_bits": 58,
+  "nbits": 104,
+  "verdict": [
+    "Mostly stable with some flipping bits, which is what a real PUF looks like."
+  ]
+}

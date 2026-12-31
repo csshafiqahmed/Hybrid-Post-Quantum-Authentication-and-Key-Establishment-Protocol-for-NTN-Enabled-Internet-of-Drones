@@ -1,0 +1,9 @@
+maude tool: 'maude'
+ checking version: 3.4. OK.
+ checking installation: OK.
+[Theory PACT_full] Theory loaded
+[Theory PACT_full] Theory translated
+[Theory PACT_full] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Done
+172.86 s 378840 KB

@@ -1,0 +1,235 @@
+theory PACT_full
+
+begin
+
+builtins: diffie-hellman, hashing, symmetric-encryption
+
+functions: kempk/1, encap/2, decap/2, hd/1
+equations: decap(encap(m, kempk(k)), k) = m
+
+rule Register_M:
+    [ Fr(~skM), Fr(~xM) ]
+  --[ RegM($M) ]->
+    [ !Ltk_M($M, ~skM, ~xM), !Pk_M($M, kempk(~skM), 'g'^~xM)
+    , !ClSec(~xM)
+    , Out(<kempk(~skM), 'g'^~xM>) ]
+
+rule Register_D:
+    [ Fr(~seed), Fr(~xD) ]
+  --[ RegD($D) ]->
+    [ !Puf($D, ~seed, ~xD), !Pk_D($D, kempk(~seed), 'g'^~xD)
+    , !ClSec(~xD)
+    , Out(<kempk(~seed), 'g'^~xD>) ]
+
+rule Reveal_C2:
+    [ !Puf($D, ~seed, ~xD) ]
+  --[ RevealC2($D) ]->
+    [ Out(<~seed, ~xD>) ]
+
+rule Reveal_C1:
+    [ !Puf($D, ~seed, ~xD) ]
+  --[ RevealC1($D) ]->
+    [ Out(hd(~seed)) ]
+
+rule Reveal_M:
+    [ !Ltk_M($M, ~skM, ~xM) ]
+  --[ RevealM($M) ]->
+    [ Out(<~skM, ~xM>) ]
+
+rule Break_PQ:
+    [ !PqSec(m) ]
+  --[ BreakPQ() ]->
+    [ Out(m) ]
+
+rule Break_CL:
+    [ !ClSec(x) ]
+  --[ BreakCL() ]->
+    [ Out(x) ]
+
+rule D_Msg1:
+    let epkD   = kempk(~eskD)
+        epkDcl = 'g'^~exD
+        ct1    = encap(~ss1, pkM)
+        ss1cl  = pkMcl^~exD
+        ES     = h(<'x2', h(<'x1', 'es', ~ss1>), ss1cl>)
+        T1     = h(<'t1', epkD, epkDcl, ct1, $M>)
+        k1     = h(<'k1', ES, T1>)
+        P1     = senc($D, k1)
+    in
+    [ !Puf($D, ~seed, ~xD), !Pk_M($M, pkM, pkMcl)
+    , Fr(~eskD), Fr(~exD), Fr(~ss1) ]
+  --[ D_Start($D, $M) ]->
+    [ Out(<epkD, epkDcl, ct1, P1>)
+    , !PqSec(~ss1), !PqSec(~eskD), !ClSec(~exD)
+    , St_D1($D, $M, ~seed, ~xD, ~eskD, ~exD, pkM, pkMcl, ES, T1) ]
+
+rule M_Msg2:
+    let ss1    = decap(ct1, ~skM)
+        ss1cl  = epkDcl^~xM
+        ES     = h(<'x2', h(<'x1', 'es', ss1>), ss1cl>)
+        T1     = h(<'t1', epkD, epkDcl, ct1, $M>)
+        k1     = h(<'k1', ES, T1>)
+        epkMcl = 'g'^~exM
+        ct2    = encap(~ss2, epkD)
+        ss2cl  = epkDcl^~exM
+        ct3    = encap(~ss3, pkD)
+        ss3cl  = pkDcl^~exM
+        kw     = h(<'w', h(<'x2', h(<'x1', 'wrap', ~ss2>), ss2cl>)>)
+        W3     = senc(ct3, kw)
+        T2     = h(<'t2', T1, ct2, epkMcl, W3>)
+        ES2    = h(<'x4', h(<'x3', ES, ~ss2>), ss2cl>)
+        MS     = h(<'x6', h(<'x5', ES2, ~ss3>), ss3cl>)
+        BIND   = <$D, pkD, pkDcl, $M, kempk(~skM), 'g'^~xM>
+        SK     = h(<'sk', MS, T2, BIND>)
+        khs    = h(<'hs', MS, T2, BIND>)
+        kc     = h(<'conf', MS, T2, BIND>)
+        tk     = h(<'tkt', MS, T2>)
+        leaf   = h(<'leaf', tk, ~n>)
+        confM  = h(<'M', kc, T2>)
+        P2     = senc(<confM, ~n>, khs)
+    in
+    [ !Ltk_M($M, ~skM, ~xM), In(<epkD, epkDcl, ct1, senc($D, k1)>)
+    , !Pk_D($D, pkD, pkDcl)
+    , Fr(~exM), Fr(~ss2), Fr(~ss3), Fr(~n) ]
+  --[ M_Running($M, $D, SK) ]->
+    [ Out(<ct2, epkMcl, W3, P2>)
+    , !PqSec(~ss2), !PqSec(~ss3), !ClSec(~exM)
+    , St_M2($M, $D, SK, kc, khs, T2, tk, leaf) ]
+
+rule D_Msg3:
+    let ss2    = decap(ct2, ~eskD)
+        ss2cl  = epkMcl^~exD
+        kw     = h(<'w', h(<'x2', h(<'x1', 'wrap', ss2>), ss2cl>)>)
+        ct3    = sdec(W3, kw)
+        ss3    = decap(ct3, ~seed)
+        ss3cl  = epkMcl^~xD
+        T2     = h(<'t2', T1, ct2, epkMcl, W3>)
+        ES2    = h(<'x4', h(<'x3', ES, ss2>), ss2cl>)
+        MS     = h(<'x6', h(<'x5', ES2, ss3>), ss3cl>)
+        BIND   = <$D, kempk(~seed), 'g'^~xD, $M, pkM, pkMcl>
+        SK     = h(<'sk', MS, T2, BIND>)
+        khs    = h(<'hs', MS, T2, BIND>)
+        kc     = h(<'conf', MS, T2, BIND>)
+        tk     = h(<'tkt', MS, T2>)
+        confM  = h(<'M', kc, T2>)
+        confD  = h(<'D', kc, T2>)
+    in
+    [ St_D1($D, $M, ~seed, ~xD, ~eskD, ~exD, pkM, pkMcl, ES, T1)
+    , In(<ct2, epkMcl, W3, senc(<confM, n>, khs)>) ]
+  --[ D_Commit($D, $M, SK), D_Running($D, $M, SK) ]->
+    [ Out(senc(confD, khs))
+    , Ticket_D($D, $M, tk, h(<'leaf', tk, n>)) ]
+
+rule M_Accept:
+    let confD = h(<'D', kc, T2>)
+    in
+    [ St_M2($M, $D, SK, kc, khs, T2, tk, leaf), In(senc(confD, khs)) ]
+  --[ M_Commit($M, $D, SK) ]->
+    [ Ticket_M($M, $D, tk, leaf) ]
+
+rule D_Rejoin:
+    let ref = h(<'ref', leaf>)
+        ke  = h(<'early', leaf, tk, $cls>)
+    in
+    [ Ticket_D($D, $M, tk, leaf), Fr(~pl) ]
+  --[ D_SendRejoin($D, $M, ~pl, $cls) ]->
+    [ Out(<ref, $cls, senc(~pl, ke)>) ]
+
+rule M_Rejoin_Telemetry:
+    let ref = h(<'ref', leaf>)
+        ke  = h(<'early', leaf, tk, 'tel'>)
+    in
+    [ Ticket_M($M, $D, tk, leaf), In(<ref, 'tel', senc(pl, ke)>) ]
+  --[ M_AcceptRejoin($M, $D, ref, pl) ]->
+    [ ]
+
+lemma executable:
+  exists-trace
+    "Ex D M SK r pl #i #j #k.
+        D_Commit(D, M, SK) @ #i & M_Commit(M, D, SK) @ #j
+      & M_AcceptRejoin(M, D, r, pl) @ #k & #j < #k
+      & not (Ex #r. RevealC2(D) @ #r) & not (Ex #r. RevealM(M) @ #r)
+      & not (Ex #r. BreakPQ() @ #r) & not (Ex #r. BreakCL() @ #r)"
+
+lemma secrecy_if_pq_holds:
+  "All D M SK #i.
+      M_Commit(M, D, SK) @ #i
+    & not (Ex #r. RevealC2(D) @ #r) & not (Ex #r. RevealM(M) @ #r)
+    & not (Ex #r. BreakPQ() @ #r)
+    ==> not (Ex #k. K(SK) @ #k)"
+
+lemma secrecy_if_cl_holds:
+  "All D M SK #i.
+      M_Commit(M, D, SK) @ #i
+    & not (Ex #r. RevealC2(D) @ #r) & not (Ex #r. RevealM(M) @ #r)
+    & not (Ex #r. BreakCL() @ #r)
+    ==> not (Ex #k. K(SK) @ #k)"
+
+lemma injagree_M_authenticates_D_kci:
+  "All M D SK #i.
+      M_Commit(M, D, SK) @ #i
+    & not (Ex #r. RevealC2(D) @ #r)
+    & not (Ex #r. BreakPQ() @ #r)
+    ==> (Ex #j. D_Running(D, M, SK) @ #j & #j < #i)
+      & not (Ex M2 D2 #i2. M_Commit(M2, D2, SK) @ #i2 & not (#i2 = #i))"
+
+lemma injagree_D_authenticates_M_kci:
+  "All D M SK #i.
+      D_Commit(D, M, SK) @ #i
+    & not (Ex #r. RevealM(M) @ #r)
+    & not (Ex #r. BreakPQ() @ #r)
+    ==> (Ex #j. M_Running(M, D, SK) @ #j & #j < #i)
+      & not (Ex D2 M2 #i2. D_Commit(D2, M2, SK) @ #i2 & not (#i2 = #i))"
+
+lemma pfs:
+  "All D M SK #i.
+      M_Commit(M, D, SK) @ #i
+    & (All #r. RevealC2(D) @ #r ==> #i < #r)
+    & (All #r. RevealM(M) @ #r ==> #i < #r)
+    & not (Ex #r. BreakPQ() @ #r)
+    ==> not (Ex #k. K(SK) @ #k)"
+
+lemma injagree_M_authenticates_D_kci_pqbroken:
+  "All M D SK #i.
+      M_Commit(M, D, SK) @ #i
+    & not (Ex #r. RevealC2(D) @ #r)
+    & not (Ex #r. BreakCL() @ #r)
+    ==> (Ex #j. D_Running(D, M, SK) @ #j & #j < #i)
+      & not (Ex M2 D2 #i2. M_Commit(M2, D2, SK) @ #i2 & not (#i2 = #i))"
+
+lemma injagree_D_authenticates_M_kci_pqbroken:
+  "All D M SK #i.
+      D_Commit(D, M, SK) @ #i
+    & not (Ex #r. RevealM(M) @ #r)
+    & not (Ex #r. BreakCL() @ #r)
+    ==> (Ex #j. M_Running(M, D, SK) @ #j & #j < #i)
+      & not (Ex D2 M2 #i2. D_Commit(D2, M2, SK) @ #i2 & not (#i2 = #i))"
+
+lemma pfs_pqbroken:
+  "All D M SK #i.
+      M_Commit(M, D, SK) @ #i
+    & (All #r. RevealC2(D) @ #r ==> #i < #r)
+    & (All #r. RevealM(M) @ #r ==> #i < #r)
+    & not (Ex #r. BreakCL() @ #r)
+    ==> not (Ex #k. K(SK) @ #k)"
+
+lemma rejoin_single_use:
+  "All M D M2 D2 r p p2 #i #j.
+      M_AcceptRejoin(M, D, r, p) @ #i & M_AcceptRejoin(M2, D2, r, p2) @ #j
+    ==> #i = #j"
+
+lemma rejoin_authentic:
+  "All M D r p #i.
+      M_AcceptRejoin(M, D, r, p) @ #i
+    & not (Ex #r. RevealC2(D) @ #r) & not (Ex #r. RevealM(M) @ #r)
+    & not (Ex #r. BreakPQ() @ #r)
+    ==> Ex #j. D_SendRejoin(D, M, p, 'tel') @ #j & #j < #i"
+
+lemma rejoin_payload_secrecy:
+  "All D M p c #j.
+      D_SendRejoin(D, M, p, c) @ #j
+    & not (Ex #r. RevealC2(D) @ #r) & not (Ex #r. RevealM(M) @ #r)
+    & not (Ex #r. BreakPQ() @ #r)
+    ==> not (Ex #k. K(p) @ #k)"
+
+end
