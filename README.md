@@ -337,7 +337,7 @@ The next table gives medians over 100 handshakes on an nRF52832 at 64 MHz, from 
 | ML-KEM-768 decapsulation | 1,028,708 | 16.1 ms |
 | X25519 | 563,550 | 8.8 ms |
 
-The peak stack is 8092 bytes. Times depend on the processor. Sizes do not.
+The peak stack is 8092 bytes. The identity, the session state and the message buffers need a further 12 kilobytes. Times depend on the processor. Sizes do not.
 
 ### PUF behaviour
 
@@ -403,6 +403,7 @@ A name ending in `pqbroken` means that the lemma holds even when ML-KEM is broke
 - The code is a reference for correctness and message sizes. It is not constant-time and should not be deployed on a drone as it stands.
 - `reference/pact.py` fills the eight ticket slots of Msg2 with values of the correct size. The full ticket logic is in `rejoin/rejoin.py`.
 - The emulation sends messages of the exact size of each scheme and measures the network. Computation time is measured separately in Steps 2, 3 and 9.
+- When an outage begins, the emulator blocks new packets and still delivers those already in transit. A real link may lose them.
 
 ## Troubleshooting
 
