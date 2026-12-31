@@ -1,0 +1,18 @@
+BEGIN 4
+V matched=100 of=100
+R boot min=1933002 median=1933284 p90=1950683 max=1950683
+R start min=3828304 median=3829115 p90=3847375 max=3847375
+R finish min=6891855 median=6892828 p90=6910045 max=6910045
+R handshake min=10720159 median=10721906 p90=10740660 max=10740660
+R mlkem_keygen min=957845 median=958987 p90=976009 max=976972
+R mlkem_encaps min=981260 median=981260 p90=981260 max=981260
+R mlkem_decaps min=1028708 median=1028708 p90=1028708 max=1028708
+V decaps=1
+R x25519 min=563550 median=563550 p90=563550 max=563550
+R gcm_1088 min=373924 median=373924 p90=373924 max=373924
+R sha3_256_2400 min=309647 median=309647 p90=309647 max=309647
+S boot bytes=5612
+S start bytes=7252
+S finish bytes=8092
+F cycles_per_second=64110373
+END

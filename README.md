@@ -64,6 +64,12 @@ sequenceDiagram
 │   ├── bench_handshake.py
 │   ├── bench_board.py
 │   └── results/
+├── microcontroller/
+│   ├── drone.c, drone.h
+│   ├── board.c, nrf52832.ld
+│   ├── host.c, vectors.py, vectors.h
+│   ├── fetch.sh, test.sh, build.sh
+│   └── results/
 ├── rejoin/
 │   ├── rejoin.py
 │   └── results/
@@ -97,6 +103,9 @@ sequenceDiagram
 | `reference/test_pact.py` | Self-check of keys, counter rule and message sizes |
 | `reference/bench_handshake.py` | Times 300 handshakes, both parties included |
 | `reference/bench_board.py` | Times the drone and mission control separately on a Linux board |
+| `microcontroller/drone.c` | Drone side of the handshake in C |
+| `microcontroller/board.c` | Benchmark program for the nRF52832, a Cortex-M4 microcontroller |
+| `microcontroller/vectors.py` | Checks the C code against `reference/pact.py` and writes test sessions |
 | `rejoin/rejoin.py` | Tickets, puncturable pseudorandom function, self-test and timing |
 | `puf/acquire.py` | Reads PUF responses from a board over a serial port |
 | `puf/analyze.py` | Computes error rates and sizes the fuzzy extractor |
@@ -115,6 +124,7 @@ sequenceDiagram
 | Part | Needs |
 |---|---|
 | Handshake, rejoin, PUF analysis, plots | Python 3.12, CMake, Ninja, a C compiler, OpenSSL headers |
+| Microcontroller build | Arm GNU toolchain 9-2020-q2, and an nRF52832 board to run it |
 | Network emulation | Linux with Docker |
 | Symbolic proof | [Tamarin 1.10.0](https://github.com/tamarin-prover/tamarin-prover/releases/tag/1.10.0) and [Maude 3.4](https://github.com/maude-lang/Maude/releases) |
 | Computational proof | [CryptoVerif 2.12](https://cryptoverif.inria.fr) |
@@ -275,6 +285,25 @@ This runs `formal/cryptoverif/run.sh` with `cryptoverif` on your `PATH`.
 
 The last line should read `All queries proved.` The game sequence is written to `formal/cryptoverif/out/cascade.out`.
 
+### Step 9. Check and build the microcontroller port
+
+`fetch.sh` downloads pqm4, mupq and the X25519 assembly at the versions we measured. `test.sh` runs the C code on your computer against `reference/pact.py`.
+
+```bash
+./microcontroller/fetch.sh
+./microcontroller/test.sh
+```
+
+The last line should read `200 handshakes identical, 9 tampered Msg2 rejected, 24 GCM cases match`.
+
+With `arm-none-eabi-gcc` on your `PATH`, the next command writes `out/m4/pact_m4.elf`. Flash it to an nRF52832 board and read the results from the serial port.
+
+```bash
+./microcontroller/build.sh
+```
+
+The build uses the ten published sessions in `microcontroller/vectors.h`. The random inputs come from these sessions, so the cycle counts leave out random number generation.
+
 ## Expected results
 
 ### Handshake and rejoin
@@ -297,7 +326,18 @@ The next table gives medians on a Raspberry Pi 4 Model B at 1.8 GHz, from `refer
 | Rejoin flight accepted | 94 µs |
 | Replay refused | 2.2 µs |
 
-Times depend on the processor. Sizes do not.
+The next table gives medians over 100 handshakes on an nRF52832 at 64 MHz, from `microcontroller/results/`. Two boards gave the same counts.
+
+| Quantity | Cycles | Time |
+|---|---|---|
+| Drone side of the handshake | 10,721,906 | 167.5 ms |
+| Key regeneration at boot | 1,933,284 | 30.2 ms |
+| ML-KEM-768 key generation | 958,987 | 15.0 ms |
+| ML-KEM-768 encapsulation | 981,260 | 15.3 ms |
+| ML-KEM-768 decapsulation | 1,028,708 | 16.1 ms |
+| X25519 | 563,550 | 8.8 ms |
+
+The peak stack is 8092 bytes. Times depend on the processor. Sizes do not.
 
 ### PUF behaviour
 
@@ -362,7 +402,7 @@ A name ending in `pqbroken` means that the lemma holds even when ML-KEM is broke
 
 - The code is a reference for correctness and message sizes. It is not constant-time and should not be deployed on a drone as it stands.
 - `reference/pact.py` fills the eight ticket slots of Msg2 with values of the correct size. The full ticket logic is in `rejoin/rejoin.py`.
-- The emulation sends messages of the exact size of each scheme and measures the network. Computation time is measured separately in Steps 2 and 3.
+- The emulation sends messages of the exact size of each scheme and measures the network. Computation time is measured separately in Steps 2, 3 and 9.
 
 ## Troubleshooting
 
@@ -386,4 +426,6 @@ The tools listed below keep their own licences.
 
 ## Acknowledgements
 
-This work uses [liboqs](https://github.com/open-quantum-safe/liboqs), [pyca/cryptography](https://github.com/pyca/cryptography), [fpga_puf](https://github.com/stnolting/fpga_puf) by Stephan Nolting, [Tamarin](https://tamarin-prover.com) and [CryptoVerif](https://cryptoverif.inria.fr).
+This work uses [liboqs](https://github.com/open-quantum-safe/liboqs), [pyca/cryptography](https://github.com/pyca/cryptography), [fpga_puf](https://github.com/stnolting/fpga_puf) by Stephan Nolting, [pqm4](https://github.com/mupq/pqm4), [mupq](https://github.com/mupq/mupq), [X25519-Cortex-M4](https://github.com/Emill/X25519-Cortex-M4) by Emil Lenngren, [Tamarin](https://tamarin-prover.com) and [CryptoVerif](https://cryptoverif.inria.fr).
+
+The microcontroller experiments were carried out using [FIT IoT-LAB](https://www.iot-lab.info), one of the precursor infrastructures of the SLICES-FR testbed.
