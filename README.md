@@ -273,7 +273,7 @@ To prove one lemma, give its name.
 ./formal/tamarin/run.sh rejoin_single_use
 ```
 
-Full proofs are written to `formal/tamarin/out/`. Each lemma took between 144 and 202 seconds and less than 1 GB of memory when all 12 ran together on a 32-core server.
+Full proofs are written to `formal/tamarin/out/`. Each lemma took between 144 and 202 seconds and less than 1 GB of memory when all 12 ran together on a server with 16 cores and 32 threads.
 
 ### Step 8. Check the computational proof
 
@@ -303,6 +303,16 @@ With `arm-none-eabi-gcc` on your `PATH`, the next command writes `out/m4/pact_m4
 ```
 
 The build uses the ten published sessions in `microcontroller/vectors.h`. The random inputs come from these sessions, so the cycle counts leave out random number generation.
+
+## Hardware used
+
+| Platform | Specification | Used for |
+|---|---|---|
+| Laptop | Intel Core i5-7360U, 2 cores at 2.3 GHz, 8 GB memory, macOS | Handshake and rejoin timing |
+| Server | Intel Xeon w5-2465X, 16 cores, 64 GB memory, Ubuntu 24.04 | Link emulation and formal proofs |
+| Raspberry Pi 4 Model B | Arm Cortex-A72, 4 cores at 1.8 GHz | Handshake and rejoin timing |
+| Two DWM1001 boards on FIT IoT-LAB | Nordic nRF52832, Arm Cortex-M4 at 64 MHz, 64 kB memory, 512 kB flash | Drone-side timing and stack |
+| Digilent Arty A7-100T | Xilinx XC7A100T FPGA | PUF measurement |
 
 ## Expected results
 
